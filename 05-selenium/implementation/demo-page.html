@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selenium Practice Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+      margin: 0;
+      padding: 32px;
+    }
+
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    button,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    button {
+      background: #0f766e;
+      color: white;
+      border: 0;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .inline {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .inline input {
+      width: auto;
+    }
+
+    #result-message,
+    #status {
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    iframe {
+      width: 100%;
+      height: 150px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="page-heading">Selenium Practice Page</h1>
+    <p id="status">Idle</p>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="Enter email">
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter password">
+    </div>
+
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="">Select one</option>
+        <option value="india">India</option>
+        <option value="usa">USA</option>
+        <option value="uk">UK</option>
+      </select>
+    </div>
+
+    <div class="field inline">
+      <input id="newsletter" name="newsletter" type="checkbox">
+      <label for="newsletter">Subscribe to newsletter</label>
+    </div>
+
+    <button id="login-button" data-testid="login-button" type="button">Login</button>
+    <button id="alert-button" type="button">Show Alert</button>
+
+    <p id="result-message">Result will appear here.</p>
+
+    <iframe id="notes-frame" name="notes-frame" src="frame-content.html" title="Notes frame"></iframe>
+  </div>
+
+  <script>
+    const loginButton = document.getElementById("login-button");
+    const alertButton = document.getElementById("alert-button");
+    const resultMessage = document.getElementById("result-message");
+    const statusText = document.getElementById("status");
+
+    loginButton.addEventListener("click", function () {
+      statusText.textContent = "Processing login...";
+      resultMessage.textContent = "Checking credentials...";
+
+      setTimeout(function () {
+        statusText.textContent = "Login successful";
+        resultMessage.textContent = "Welcome. Your login flow completed successfully.";
+      }, 1500);
+    });
+
+    alertButton.addEventListener("click", function () {
+      alert("This is a practice alert.");
+    });
+  </script>
+</body>
+</html>

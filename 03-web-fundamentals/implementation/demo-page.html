@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Fundamentals Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1>Web Fundamentals Demo</h1>
+      <p class="subtitle">
+        Inspect this page in DevTools to practice HTML, CSS, DOM updates, waits, and browser storage.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Login Form</h2>
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="name@example.com">
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Minimum 8 characters">
+
+        <button id="login-button" class="primary-btn" type="submit" data-testid="login-button">
+          Login
+        </button>
+      </form>
+
+      <p id="login-message" class="message hidden">Waiting for submission...</p>
+    </section>
+
+    <section class="card">
+      <h2>Delayed Results</h2>
+      <p id="result-status">Results not loaded yet.</p>
+      <button id="load-results-button" class="secondary-btn" type="button">
+        Load results after 2 seconds
+      </button>
+      <ul id="result-list" class="result-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Browser State</h2>
+      <div class="button-row">
+        <button id="save-local-button" type="button">Save theme in local storage</button>
+        <button id="save-session-button" type="button">Save draft in session storage</button>
+        <button id="set-cookie-button" type="button">Set cookie</button>
+        <button id="clear-state-button" type="button">Clear state</button>
+      </div>
+
+      <div class="state-grid">
+        <div>
+          <h3>Cookie</h3>
+          <p id="cookie-output">No cookie set</p>
+        </div>
+        <div>
+          <h3>Local Storage</h3>
+          <p id="local-output">No local storage value</p>
+        </div>
+        <div>
+          <h3>Session Storage</h3>
+          <p id="session-output">No session storage value</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
